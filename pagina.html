@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Login</title>
+    <style>
+        /* CSS - O "Tapa no Visual" */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        h2 { color: #333; margin-bottom: 1.5rem; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Garante que o padding não quebre a largura */
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #0056b3; }
+
+        #mensagem {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        .sucesso { color: #28a745; }
+        .erro { color: #dc3545; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Login</h2>
+        <input type="text" id="usuario" placeholder="Usuário (tente: admin)">
+        <input type="password" id="senha" placeholder="Senha (tente: 1234)">
+        <button onclick="validarAcesso()">Entrar</button>
+        
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        /* JavaScript - A Lógica da Validação */
+        function validarAcesso() {
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('senha').value;
+            const msg = document.getElementById('mensagem');
+
+            // Simulação de credenciais corretas
+            const credenciaisCorretas = { user: "admin", pass: "1234" };
+
+            if (user === credenciaisCorretas.user && pass === credenciaisCorretas.pass) {
+                msg.textContent = "✅ Acesso Concedido!";
+                msg.className = "sucesso";
+            } else {
+                msg.textContent = "❌ Acesso Negado!";
+                msg.className = "erro";
+            }
+        }
+    </script>
+
+</body>
+</html>
